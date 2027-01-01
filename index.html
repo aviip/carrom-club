@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Carrom Club</title>
+<script src="https://www.youtube.com/game_api/v1"></script>
+<style>
+*{box-sizing:border-box;user-select:none;touch-action:none}
+body{margin:0;height:100dvh;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse,#14615a,#062f33 78%);font: bold 16px "Segoe UI",sans-serif;color:#fff6db;overflow:hidden}
+body:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,#ffffff05 0 1px,transparent 1px 19px),repeating-linear-gradient(-45deg,#ffffff05 0 1px,transparent 1px 19px);pointer-events:none}
+main{position:relative;width:min(96vw,min(73dvh,calc(100dvh - 232px)));display:grid;gap:min(2dvh,16px);text-align:center}
+header,section,article,nav,footer{display:flex;align-items:center;justify-content:space-between}
+h1{font:italic 900 clamp(20px,4dvh,38px) Georgia;color:#ffdb83;margin:0;text-shadow:0 3px #031c1c}
+nav{gap:8px}
+button{font:inherit;cursor:pointer;color:inherit;border:1px solid #ffffff36;background:#10494b;border-radius:50%;width:40px;height:40px;display:grid;place-items:center;box-shadow:0 3px #001d23}
+button:hover{filter:brightness(1.18)}
+svg{width:20px;fill:currentColor}
+section{border-radius:40px;background:#03282bd9;padding:5px;border:1px solid #498078}
+article{width:35%;border-radius:35px;padding:4px 6%;gap:4px;font-size:14px}
+article.active{background:linear-gradient(#ffdf87,#efa846);color:#39200e}
+b{font-size:24px}
+#level{color:#ffda89;font-size:13px;letter-spacing:1px}
+canvas{display:block;width:100%;border-radius:5%;box-shadow:0 10px 20px #00191fc9;cursor:crosshair}
+footer{flex-direction:column;gap:6px}
+input{width:68%;height:32px;margin:0;appearance:none;background:linear-gradient(#02272b,#02272b) center/100% 9px no-repeat;cursor:ew-resize}
+input::-webkit-slider-thumb{appearance:none;background:linear-gradient(#ffe094,#f2ad42);width:54px;height:25px;border-radius:20px;border:2px solid #fff0ad;box-shadow:0 3px #974920}
+small{color:#aad3c9;font-weight:500}
+aside{position:fixed;inset:0;background:#001719aa;display:grid;place-items:center}
+[hidden]{display:none}
+div{background:#093b3c;border:2px solid #dba859;padding:24px;width:min(90vw,340px);border-radius:24px;text-align:center;max-height:96dvh;overflow:auto}
+h2{margin:0;color:#ffda89}
+p{font-weight:500;line-height:1.55;white-space:pre-line}
+div button{width:100%;border-radius:22px;background:#ffca68;color:#42230a}
+@media(min-aspect-ratio: 6/5){
+main{width:auto;grid-template-columns:min(94dvh,65vw) min(29vw,300px);column-gap:3vw;align-items:center}
+canvas{grid-area:1/1/5/2}
+header,section,footer{grid-column:2}
+header{flex-direction:column;gap:12px}
+section{border-radius:18px}
+article{flex-direction:column;padding:6px;border-radius:14px}
+input{width:94%}
+}
+@media(max-aspect-ratio:6/5) and (max-height:650px){main{width:min(95vw,63dvh);gap:5px}article{padding:2px 4%}footer{gap:1px}}
+@media(max-height:440px) and (min-aspect-ratio:6/5){main{gap:8px;grid-template-columns:min(92dvh,61vw) 34vw}header{gap:5px}footer{font-size:13px}article{padding:2px}#level{font-size:11px}}
+@media(max-height:510px) and (max-aspect-ratio:6/5){main{width:min(95vw,calc(100dvh - 175px))}footer{font-size:12px}h1{font-size:16px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Carrom Club</h1><nav>
+<button id="sound" aria-label="Toggle sound"><svg viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2Z"/><path id="waves" fill="none" stroke="currentColor" stroke-width="2" d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button>
+<button id="pause" aria-label="Pause and rules"><svg viewBox="0 0 24 24"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button>
+</nav></header>
+<section><article>YOU <b>0</b></article><span id="level"></span><article>CPU <b>0</b></article></section>
+<canvas width="1440" height="1440" aria-label="Carrom board"></canvas>
+<footer><input type="range" min="162" max="558" value="360" aria-label="Position striker"><span id="hint"></span><small>First to 11 · Any coin +1 · Queen +3</small></footer>
+</main>
+<aside hidden><div><h2></h2><p></p><button id="go"></button></div></aside>
+<script src="game.js"></script>
+</body></html>
+
